@@ -1,0 +1,38 @@
+# Keep the build context small and never copy host-built artifacts into the image.
+
+# Dependencies & build artifacts (regenerated inside the image)
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+
+# VCS & OS cruft
+.git
+.gitignore
+.DS_Store
+*.pem
+
+# Tests & local tooling (never run in the export build)
+test
+**/*.test.*
+vitest.config.ts
+vitest.setup.ts
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Not needed in the build context
+Dockerfile
+.dockerignore
+docker-compose*.yml
+*.md
+
+# Local env / Vercel / generated types
+.env*
+.vercel
+next-env.d.ts
